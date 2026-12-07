@@ -328,3 +328,212 @@ button {
     padding: 0 18px;
   }
 }
+
+/* Problems Explorer */
+
+.problems-page {
+  padding: 30px;
+}
+
+.problems-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.problems-header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.problems-header p {
+  color: #64748b;
+}
+
+.problem-count {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #eef2ff;
+  color: #4f46e5;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.problem-filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0 15px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 14px 0;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.problem-filters select {
+  padding: 12px 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: white;
+  font-size: 14px;
+}
+
+.results-count {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.problems-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.problem-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.problem-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.problem-card-top,
+.problem-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.problem-number {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.difficulty-badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.difficulty-badge.easy {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.difficulty-badge.medium {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.difficulty-badge.hard {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.problem-card h3 {
+  margin: 22px 0;
+  font-size: 17px;
+  color: #1e293b;
+}
+
+.problem-card-footer {
+  border-top: 1px solid #f1f5f9;
+  padding-top: 15px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.solve-link {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.loading-text,
+.error-message,
+.empty-state {
+  text-align: center;
+  padding: 35px;
+  color: #64748b;
+}
+
+.error-message {
+  color: #dc2626;
+}
+
+@media (max-width: 600px) {
+  .problems-page {
+    padding: 18px;
+  }
+
+  .problems-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .problem-filters {
+    flex-direction: column;
+  }
+}
+
+/* Dashboard Navigation */
+
+.dashboard-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.problems-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #4f46e5;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.problems-button:hover {
+  background: #4338ca;
+}
+
+@media (max-width: 600px) {
+  .dashboard-actions {
+    flex-wrap: wrap;
+  }
+}

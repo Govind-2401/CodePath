@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import {
@@ -12,6 +13,7 @@ import {
 
 function Dashboard() {
     const { logout } = useAuth();
+    const navigate = useNavigate();
 
     const [stats, setStats] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -76,10 +78,20 @@ function Dashboard() {
                     <h2>CodePath</h2>
                 </div>
 
-                <button className="logout-button" onClick={handleLogout}>
-                    <LogOut size={18} />
-                    Logout
-                </button>
+                <div className="dashboard-actions">
+                    <button
+                        className="problems-button"
+                        onClick={() => navigate("/problems")}
+                    >
+                        <BookOpen size={18} />
+                        Explore Problems
+                    </button>
+
+                    <button className="logout-button" onClick={handleLogout}>
+                        <LogOut size={18} />
+                        Logout
+                    </button>
+                </div>
             </header>
 
             <main className="dashboard-content">
@@ -108,6 +120,7 @@ function Dashboard() {
                             {stats.topicStats.map((topic) => (
                                 <div className="topic-card" key={topic.topicId}>
                                     <h3>{topic.topicName}</h3>
+
                                     <p>
                                         Solved: {topic.solvedProblems} / {topic.totalProblems}
                                     </p>
