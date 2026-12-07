@@ -6,8 +6,11 @@ import com.codepath.backend.repository.TopicRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+import org.springframework.core.annotation.Order;
+
 import java.util.List;
 
+@Order(2)
 @Component
 public class TopicDataSeeder implements CommandLineRunner {
 
@@ -79,7 +82,16 @@ public class TopicDataSeeder implements CommandLineRunner {
                         "Learn tree-based structures used for efficient prefix and word searching."),
 
                 createTopic("Intervals",
-                        "Learn techniques for handling overlapping and non-overlapping ranges.")
+                        "Learn techniques for handling overlapping and non-overlapping ranges."),
+
+                createTopic("Math",
+                        "Learn mathematical concepts and techniques used in problem solving."),
+
+                createTopic("Sorting",
+                        "Learn techniques for arranging data in ascending or descending order."),
+
+                createTopic("Design",
+                        "Learn how to design data structures and systems to meet specific requirements.")
         );
 
         int insertedCount = 0;

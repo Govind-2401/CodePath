@@ -10,9 +10,12 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
+import org.springframework.core.annotation.Order;
+
 import java.io.InputStream;
 import java.util.List;
 
+@Order(1)
 @Component
 public class ProblemDataSeeder implements CommandLineRunner {
 
