@@ -1,5 +1,7 @@
 package com.codepath.backend.dto;
 
+import java.util.List;
+
 public class DashboardStatsResponse {
 
     private long totalProblems;
@@ -8,21 +10,22 @@ public class DashboardStatsResponse {
     private long needRevisionProblems;
     private long notAttemptedProblems;
 
-    public DashboardStatsResponse() {
-    }
+    private List<TopicDashboardStatsResponse> topicStats;
 
     public DashboardStatsResponse(
             long totalProblems,
             long solvedProblems,
             long attemptedProblems,
             long needRevisionProblems,
-            long notAttemptedProblems) {
+            long notAttemptedProblems,
+            List<TopicDashboardStatsResponse> topicStats) {
 
         this.totalProblems = totalProblems;
         this.solvedProblems = solvedProblems;
         this.attemptedProblems = attemptedProblems;
         this.needRevisionProblems = needRevisionProblems;
         this.notAttemptedProblems = notAttemptedProblems;
+        this.topicStats = topicStats;
     }
 
     public long getTotalProblems() {
@@ -43,5 +46,9 @@ public class DashboardStatsResponse {
 
     public long getNotAttemptedProblems() {
         return notAttemptedProblems;
+    }
+
+    public List<TopicDashboardStatsResponse> getTopicStats() {
+        return topicStats;
     }
 }
