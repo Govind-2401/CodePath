@@ -1,0 +1,352 @@
+[
+  {
+    "problemNumber": 1,
+    "title": "Two Sum",
+    "difficulty": "EASY",
+    "description": "Find two distinct numbers in an array whose sum equals a given target.",
+    "leetcodeUrl": "https://leetcode.com/problems/two-sum/"
+  },
+  {
+    "problemNumber": 9,
+    "title": "Palindrome Number",
+    "difficulty": "EASY",
+    "description": "Determine whether a given integer reads the same forward and backward.",
+    "leetcodeUrl": "https://leetcode.com/problems/palindrome-number/"
+  },
+  {
+    "problemNumber": 20,
+    "title": "Valid Parentheses",
+    "difficulty": "EASY",
+    "description": "Check whether a string containing brackets has correctly matched and ordered pairs.",
+    "leetcodeUrl": "https://leetcode.com/problems/valid-parentheses/"
+  },
+  {
+    "problemNumber": 121,
+    "title": "Best Time to Buy and Sell Stock",
+    "difficulty": "EASY",
+    "description": "Find the maximum profit possible from one buy and one sell transaction using daily stock prices.",
+    "leetcodeUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+  },
+  {
+    "problemNumber": 53,
+    "title": "Maximum Subarray",
+    "difficulty": "MEDIUM",
+    "description": "Find the contiguous subarray with the largest possible sum.",
+    "leetcodeUrl": "https://leetcode.com/problems/maximum-subarray/"
+  },
+  {
+    "problemNumber": 26,
+    "title": "Remove Duplicates from Sorted Array",
+    "difficulty": "EASY",
+    "description": "Remove duplicate values from a sorted array while keeping the remaining elements in their original order.",
+    "leetcodeUrl": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/"
+  },
+  {
+    "problemNumber": 27,
+    "title": "Remove Element",
+    "difficulty": "EASY",
+    "description": "Remove all occurrences of a given value from an array in place.",
+    "leetcodeUrl": "https://leetcode.com/problems/remove-element/"
+  },
+  {
+    "problemNumber": 35,
+    "title": "Search Insert Position",
+    "difficulty": "EASY",
+    "description": "Find the position where a target value exists or should be inserted in a sorted array.",
+    "leetcodeUrl": "https://leetcode.com/problems/search-insert-position/"
+  },
+  {
+    "problemNumber": 58,
+    "title": "Length of Last Word",
+    "difficulty": "EASY",
+    "description": "Calculate the length of the last word in a given string.",
+    "leetcodeUrl": "https://leetcode.com/problems/length-of-last-word/"
+  },
+  {
+    "problemNumber": 66,
+    "title": "Plus One",
+    "difficulty": "EASY",
+    "description": "Add one to a non-negative integer represented as an array of digits.",
+    "leetcodeUrl": "https://leetcode.com/problems/plus-one/"
+  },
+  {
+    "problemNumber": 67,
+    "title": "Add Binary",
+    "difficulty": "EASY",
+    "description": "Add two binary strings and return their sum as a binary string.",
+    "leetcodeUrl": "https://leetcode.com/problems/add-binary/"
+  },
+  {
+    "problemNumber": 88,
+    "title": "Merge Sorted Array",
+    "difficulty": "EASY",
+    "description": "Merge two sorted arrays into one sorted array.",
+    "leetcodeUrl": "https://leetcode.com/problems/merge-sorted-array/"
+  },
+  {
+    "problemNumber": 118,
+    "title": "Pascal's Triangle",
+    "difficulty": "EASY",
+    "description": "Generate the first given number of rows of Pascal's Triangle.",
+    "leetcodeUrl": "https://leetcode.com/problems/pascals-triangle/"
+  },
+  {
+    "problemNumber": 125,
+    "title": "Valid Palindrome",
+    "difficulty": "EASY",
+    "description": "Check whether a string reads the same forward and backward after ignoring non-alphanumeric characters and letter case.",
+    "leetcodeUrl": "https://leetcode.com/problems/valid-palindrome/"
+  },
+  {
+    "problemNumber": 136,
+    "title": "Single Number",
+    "difficulty": "EASY",
+    "description": "Find the element that appears only once when every other element appears twice.",
+    "leetcodeUrl": "https://leetcode.com/problems/single-number/"
+  },
+  {
+    "problemNumber": 141,
+    "title": "Linked List Cycle",
+    "difficulty": "EASY",
+    "description": "Determine whether a linked list contains a cycle.",
+    "leetcodeUrl": "https://leetcode.com/problems/linked-list-cycle/"
+  },
+  {
+    "problemNumber": 169,
+    "title": "Majority Element",
+    "difficulty": "EASY",
+    "description": "Find the element that appears more than half the time in an array.",
+    "leetcodeUrl": "https://leetcode.com/problems/majority-element/"
+  },
+  {
+    "problemNumber": 206,
+    "title": "Reverse Linked List",
+    "difficulty": "EASY",
+    "description": "Reverse the direction of links in a singly linked list.",
+    "leetcodeUrl": "https://leetcode.com/problems/reverse-linked-list/"
+  },
+  {
+    "problemNumber": 217,
+    "title": "Contains Duplicate",
+    "difficulty": "EASY",
+    "description": "Determine whether an array contains any value more than once.",
+    "leetcodeUrl": "https://leetcode.com/problems/contains-duplicate/"
+  },
+  {
+    "problemNumber": 242,
+    "title": "Valid Anagram",
+    "difficulty": "EASY",
+    "description": "Check whether two strings contain the same characters with the same frequencies.",
+    "leetcodeUrl": "https://leetcode.com/problems/valid-anagram/"
+  },
+  {
+    "problemNumber": 704,
+    "title": "Binary Search",
+    "difficulty": "EASY",
+    "description": "Find the index of a target value in a sorted array using binary search.",
+    "leetcodeUrl": "https://leetcode.com/problems/binary-search/"
+  },
+  {
+    "problemNumber": 2,
+    "title": "Add Two Numbers",
+    "difficulty": "MEDIUM",
+    "description": "Add two numbers represented by linked lists, where each node stores one digit.",
+    "leetcodeUrl": "https://leetcode.com/problems/add-two-numbers/"
+  },
+  {
+    "problemNumber": 3,
+    "title": "Longest Substring Without Repeating Characters",
+    "difficulty": "MEDIUM",
+    "description": "Find the length of the longest substring that contains no repeated characters.",
+    "leetcodeUrl": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+  },
+  {
+    "problemNumber": 5,
+    "title": "Longest Palindromic Substring",
+    "difficulty": "MEDIUM",
+    "description": "Find the longest substring that reads the same forward and backward.",
+    "leetcodeUrl": "https://leetcode.com/problems/longest-palindromic-substring/"
+  },
+  {
+    "problemNumber": 11,
+    "title": "Container With Most Water",
+    "difficulty": "MEDIUM",
+    "description": "Find two vertical lines that can hold the maximum amount of water.",
+    "leetcodeUrl": "https://leetcode.com/problems/container-with-most-water/"
+  },
+  {
+    "problemNumber": 15,
+    "title": "3Sum",
+    "difficulty": "MEDIUM",
+    "description": "Find all unique triplets in an array whose values add up to zero.",
+    "leetcodeUrl": "https://leetcode.com/problems/3sum/"
+  },
+  {
+    "problemNumber": 17,
+    "title": "Letter Combinations of a Phone Number",
+    "difficulty": "MEDIUM",
+    "description": "Generate all possible letter combinations represented by the digits of a phone number.",
+    "leetcodeUrl": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/"
+  },
+  {
+    "problemNumber": 19,
+    "title": "Remove Nth Node From End of List",
+    "difficulty": "MEDIUM",
+    "description": "Remove the nth node from the end of a singly linked list.",
+    "leetcodeUrl": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/"
+  },
+  {
+    "problemNumber": 22,
+    "title": "Generate Parentheses",
+    "difficulty": "MEDIUM",
+    "description": "Generate all combinations of well-formed parentheses for a given number of pairs.",
+    "leetcodeUrl": "https://leetcode.com/problems/generate-parentheses/"
+  },
+  {
+    "problemNumber": 33,
+    "title": "Search in Rotated Sorted Array",
+    "difficulty": "MEDIUM",
+    "description": "Find a target value in a sorted array that has been rotated.",
+    "leetcodeUrl": "https://leetcode.com/problems/search-in-rotated-sorted-array/"
+  },
+  {
+    "problemNumber": 34,
+    "title": "Find First and Last Position of Element in Sorted Array",
+    "difficulty": "MEDIUM",
+    "description": "Find the starting and ending positions of a target value in a sorted array.",
+    "leetcodeUrl": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/"
+  },
+  {
+    "problemNumber": 39,
+    "title": "Combination Sum",
+    "difficulty": "MEDIUM",
+    "description": "Find combinations of candidate numbers that add up to a target value.",
+    "leetcodeUrl": "https://leetcode.com/problems/combination-sum/"
+  },
+  {
+    "problemNumber": 46,
+    "title": "Permutations",
+    "difficulty": "MEDIUM",
+    "description": "Generate all possible arrangements of the elements in an array.",
+    "leetcodeUrl": "https://leetcode.com/problems/permutations/"
+  },
+  {
+    "problemNumber": 49,
+    "title": "Group Anagrams",
+    "difficulty": "MEDIUM",
+    "description": "Group words that contain the same characters in different orders.",
+    "leetcodeUrl": "https://leetcode.com/problems/group-anagrams/"
+  },
+  {
+    "problemNumber": 55,
+    "title": "Jump Game",
+    "difficulty": "MEDIUM",
+    "description": "Determine whether it is possible to reach the last index using the allowed jumps.",
+    "leetcodeUrl": "https://leetcode.com/problems/jump-game/"
+  },
+  {
+    "problemNumber": 56,
+    "title": "Merge Intervals",
+    "difficulty": "MEDIUM",
+    "description": "Merge all overlapping intervals in a given collection.",
+    "leetcodeUrl": "https://leetcode.com/problems/merge-intervals/"
+  },
+  {
+    "problemNumber": 62,
+    "title": "Unique Paths",
+    "difficulty": "MEDIUM",
+    "description": "Count the possible paths from the top-left to bottom-right of a grid using only right and down moves.",
+    "leetcodeUrl": "https://leetcode.com/problems/unique-paths/"
+  },
+  {
+    "problemNumber": 73,
+    "title": "Set Matrix Zeroes",
+    "difficulty": "MEDIUM",
+    "description": "Update a matrix so that rows and columns containing a zero are set to zero.",
+    "leetcodeUrl": "https://leetcode.com/problems/set-matrix-zeroes/"
+  },
+  {
+    "problemNumber": 102,
+    "title": "Binary Tree Level Order Traversal",
+    "difficulty": "MEDIUM",
+    "description": "Return the values of a binary tree level by level.",
+    "leetcodeUrl": "https://leetcode.com/problems/binary-tree-level-order-traversal/"
+  },
+  {
+    "problemNumber": 200,
+    "title": "Number of Islands",
+    "difficulty": "MEDIUM",
+    "description": "Count the number of connected groups of land cells in a grid.",
+    "leetcodeUrl": "https://leetcode.com/problems/number-of-islands/"
+  },
+  {
+    "problemNumber": 4,
+    "title": "Median of Two Sorted Arrays",
+    "difficulty": "HARD",
+    "description": "Find the median value of two sorted arrays without fully merging them.",
+    "leetcodeUrl": "https://leetcode.com/problems/median-of-two-sorted-arrays/"
+  },
+  {
+    "problemNumber": 10,
+    "title": "Regular Expression Matching",
+    "difficulty": "HARD",
+    "description": "Determine whether a string matches a pattern containing special matching characters.",
+    "leetcodeUrl": "https://leetcode.com/problems/regular-expression-matching/"
+  },
+  {
+    "problemNumber": 23,
+    "title": "Merge k Sorted Lists",
+    "difficulty": "HARD",
+    "description": "Merge multiple sorted linked lists into one sorted linked list.",
+    "leetcodeUrl": "https://leetcode.com/problems/merge-k-sorted-lists/"
+  },
+  {
+    "problemNumber": 25,
+    "title": "Reverse Nodes in k-Group",
+    "difficulty": "HARD",
+    "description": "Reverse linked-list nodes in consecutive groups of a specified size.",
+    "leetcodeUrl": "https://leetcode.com/problems/reverse-nodes-in-k-group/"
+  },
+  {
+    "problemNumber": 32,
+    "title": "Longest Valid Parentheses",
+    "difficulty": "HARD",
+    "description": "Find the length of the longest substring containing valid and correctly matched parentheses.",
+    "leetcodeUrl": "https://leetcode.com/problems/longest-valid-parentheses/"
+  },
+  {
+    "problemNumber": 42,
+    "title": "Trapping Rain Water",
+    "difficulty": "HARD",
+    "description": "Calculate how much rainwater can be trapped between elevation bars.",
+    "leetcodeUrl": "https://leetcode.com/problems/trapping-rain-water/"
+  },
+  {
+    "problemNumber": 76,
+    "title": "Minimum Window Substring",
+    "difficulty": "HARD",
+    "description": "Find the smallest substring containing all characters of another given string.",
+    "leetcodeUrl": "https://leetcode.com/problems/minimum-window-substring/"
+  },
+  {
+    "problemNumber": 124,
+    "title": "Binary Tree Maximum Path Sum",
+    "difficulty": "HARD",
+    "description": "Find the maximum possible sum along a path in a binary tree.",
+    "leetcodeUrl": "https://leetcode.com/problems/binary-tree-maximum-path-sum/"
+  },
+  {
+    "problemNumber": 295,
+    "title": "Find Median from Data Stream",
+    "difficulty": "HARD",
+    "description": "Design a data structure that continuously accepts numbers and reports their median.",
+    "leetcodeUrl": "https://leetcode.com/problems/find-median-from-data-stream/"
+  },
+  {
+    "problemNumber":  72,
+    "title": "Edit Distance",
+    "difficulty": "HARD",
+    "description": "Find the minimum number of insertions, deletions, and replacements needed to transform one string into another.",
+    "leetcodeUrl": "https://leetcode.com/problems/edit-distance/"
+  }
+]
