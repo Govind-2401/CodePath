@@ -1,5 +1,6 @@
 package com.codepath.backend.repository;
 
+import java.util.Optional;
 import com.codepath.backend.entity.Note;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -16,4 +17,14 @@ public interface NoteRepository extends JpaRepository<Note, Long> {
     // Fetch all notes belonging to a specific problem
     List<Note> findByProblemId(Long problemId);
 
+    // Prevent duplicate topic-level lessons
+    boolean existsByTopicIdAndProblemIsNullAndTitleIgnoreCase(
+            Long topicId,
+            String title
+    );
+
+    Optional<Note> findByTopicIdAndProblemIsNullAndTitleIgnoreCase(
+            Long topicId,
+            String title
+    );
 }
