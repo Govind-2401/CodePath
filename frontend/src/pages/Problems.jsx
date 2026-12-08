@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { Search, Code2, ExternalLink } from "lucide-react";
 import api from "../services/api";
+import { useNavigate } from "react-router-dom";
 
 const Problems = () => {
+    const navigate = useNavigate();
     const [problems, setProblems] = useState([]);
     const [search, setSearch] = useState("");
     const [difficulty, setDifficulty] = useState("ALL");
@@ -103,14 +105,23 @@ const Problems = () => {
                                 <div className="problem-card-footer">
                                     <span>LeetCode Problem</span>
 
-                                    <a
-                                        href={problem.leetcodeUrl}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="solve-link"
-                                    >
-                                        Solve <ExternalLink size={15} />
-                                    </a>
+                                    <div className="problem-card-actions">
+                                        <button
+                                            className="view-details-button"
+                                            onClick={() => navigate(`/problems/${problem.id}`)}
+                                        >
+                                            View Details
+                                        </button>
+
+                                        <a
+                                            href={problem.leetcodeUrl}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="solve-link"
+                                        >
+                                            Solve <ExternalLink size={15} />
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
                         ))}

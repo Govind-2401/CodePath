@@ -9,6 +9,7 @@ import {
     Clock,
     RotateCcw,
     LogOut,
+    Brain,
 } from "lucide-react";
 
 function Dashboard() {
@@ -79,6 +80,15 @@ function Dashboard() {
                 </div>
 
                 <div className="dashboard-actions">
+
+                    <button
+                        className="problems-button"
+                        onClick={() => navigate("/topics")}
+                    >
+                        <Brain size={18} />
+                        Explore Topics
+                    </button>
+
                     <button
                         className="problems-button"
                         onClick={() => navigate("/problems")}
@@ -91,6 +101,7 @@ function Dashboard() {
                         <LogOut size={18} />
                         Logout
                     </button>
+
                 </div>
             </header>
 

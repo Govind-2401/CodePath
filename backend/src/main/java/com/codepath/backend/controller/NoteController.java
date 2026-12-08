@@ -50,6 +50,15 @@ public class NoteController {
         return ResponseEntity.ok(noteService.getNotesByTopic(topicId));
     }
 
+    // Get generic topic notes + problem-specific notes
+    @GetMapping("/problem/{problemId}")
+    public ResponseEntity<List<NoteResponse>> getNotesByProblem(
+            @PathVariable Long problemId) {
+
+        return ResponseEntity.ok(
+                noteService.getNotesByProblem(problemId));
+    }
+
     @PutMapping("/{id}")
     public ResponseEntity<NoteResponse> updateNote(
             @PathVariable Long id,

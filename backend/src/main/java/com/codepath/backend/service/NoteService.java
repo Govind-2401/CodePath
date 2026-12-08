@@ -15,6 +15,9 @@ public interface NoteService {
 
     List<NoteResponse> getNotesByTopic(Long topicId);
 
+    // Get generic topic notes + problem-specific notes
+    List<NoteResponse> getNotesByProblem(Long problemId);
+
     NoteResponse updateNote(Long id, NoteRequest request);
 
     void deleteNote(Long id);

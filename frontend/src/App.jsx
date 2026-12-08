@@ -4,6 +4,9 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Problems from "./pages/Problems";
+import ProblemLearning from "./pages/ProblemLearning";
+import TopicExplorer from "./pages/TopicExplorer";
+import TopicLearning from "./pages/TopicLearning";
 
 function App() {
     return (
@@ -15,6 +18,9 @@ function App() {
                 <Route element={<ProtectedRoute />}>
                     <Route path="/dashboard" element={<Dashboard />} />
                     <Route path="/problems" element={<Problems />} />
+                    <Route path="/problems/:id" element={<ProblemLearning />} />
+                    <Route path="/topics" element={<TopicExplorer />} />
+                    <Route path="/topics/:id" element={<TopicLearning />} />
                 </Route>
 
                 <Route path="/" element={<Navigate to="/dashboard" replace />} />

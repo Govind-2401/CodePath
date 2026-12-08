@@ -7,6 +7,13 @@ import java.util.List;
 
 public interface NoteRepository extends JpaRepository<Note, Long> {
 
-    List<Note> findByTopicId(Long topicId);
+    // Fetch generic notes belonging to a topic
+    List<Note> findByTopicIdAndProblemIsNull(Long topicId);
+
+    // Fetch notes belonging to a specific problem and topic
+    List<Note> findByTopicIdAndProblemId(Long topicId, Long problemId);
+
+    // Fetch all notes belonging to a specific problem
+    List<Note> findByProblemId(Long problemId);
 
 }

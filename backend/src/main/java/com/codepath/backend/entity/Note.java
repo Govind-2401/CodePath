@@ -21,6 +21,11 @@ public class Note {
     @JoinColumn(name = "topic_id", nullable = false)
     private Topic topic;
 
+    // Optional problem-specific note association
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "problem_id")
+    private Problem problem;
+
     private LocalDateTime createdAt;
 
     public Note() {
@@ -57,6 +62,14 @@ public class Note {
 
     public void setTopic(Topic topic) {
         this.topic = topic;
+    }
+
+    public Problem getProblem() {
+        return problem;
+    }
+
+    public void setProblem(Problem problem) {
+        this.problem = problem;
     }
 
     public LocalDateTime getCreatedAt() {

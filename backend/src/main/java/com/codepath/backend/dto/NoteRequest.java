@@ -16,6 +16,9 @@ public class NoteRequest {
     @NotNull
     private Long topicId;
 
+    // Optional: Link note to a specific problem
+    private Long problemId;
+
     public String getTitle() {
         return title;
     }
@@ -38,5 +41,13 @@ public class NoteRequest {
 
     public void setTopicId(Long topicId) {
         this.topicId = topicId;
+    }
+
+    public Long getProblemId() {
+        return problemId;
+    }
+
+    public void setProblemId(Long problemId) {
+        this.problemId = problemId;
     }
 }

@@ -9,6 +9,7 @@ public class NoteResponse {
     private String content;
     private Long topicId;
     private String topicName;
+    private Long problemId;
     private LocalDateTime createdAt;
 
     public NoteResponse(
@@ -17,6 +18,7 @@ public class NoteResponse {
             String content,
             Long topicId,
             String topicName,
+            Long problemId,
             LocalDateTime createdAt) {
 
         this.id = id;
@@ -24,6 +26,7 @@ public class NoteResponse {
         this.content = content;
         this.topicId = topicId;
         this.topicName = topicName;
+        this.problemId = problemId;
         this.createdAt = createdAt;
     }
 
@@ -45,6 +48,10 @@ public class NoteResponse {
 
     public String getTopicName() {
         return topicName;
+    }
+
+    public Long getProblemId() {
+        return problemId;
     }
 
     public LocalDateTime getCreatedAt() {

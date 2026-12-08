@@ -1,0 +1,115 @@
+/* Markdown Learning Notes */
+
+.markdown-content {
+    line-height: 1.75;
+    font-size: 15px;
+    color: var(--text-color, inherit);
+    overflow-wrap: anywhere;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4 {
+    margin: 22px 0 12px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.markdown-content h2 {
+    font-size: 21px;
+}
+
+.markdown-content h3 {
+    font-size: 18px;
+}
+
+.markdown-content h4 {
+    font-size: 16px;
+}
+
+.markdown-content p {
+    margin: 10px 0 16px;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+    padding-left: 24px;
+    margin: 10px 0 18px;
+}
+
+.markdown-content li {
+    margin-bottom: 7px;
+}
+
+.markdown-content strong {
+    font-weight: 700;
+}
+
+.markdown-content blockquote {
+    margin: 16px 0;
+    padding: 12px 16px;
+    border-left: 4px solid var(--accent, #6366f1);
+    background: var(--card-bg, rgba(128, 128, 128, 0.08));
+    border-radius: 4px;
+}
+
+.markdown-content pre {
+    padding: 16px;
+    margin: 14px 0 20px;
+    border-radius: 8px;
+    background: #1e293b;
+    color: #e2e8f0;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.markdown-content pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    white-space: pre;
+}
+
+.markdown-content :not(pre) > code {
+    background: rgba(128, 128, 128, 0.15);
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.markdown-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 20px;
+    display: block;
+    overflow-x: auto;
+}
+
+.markdown-content th,
+.markdown-content td {
+    border: 1px solid var(--border, #ddd);
+    padding: 10px 12px;
+    text-align: left;
+}
+
+.markdown-content th {
+    font-weight: 700;
+    background: rgba(128, 128, 128, 0.12);
+}
+
+.markdown-content a {
+    color: var(--accent, #6366f1);
+    text-decoration: none;
+}
+
+.markdown-content a:hover {
+    text-decoration: underline;
+}
+
+.markdown-content hr {
+    border: 0;
+    border-top: 1px solid var(--border, #ddd);
+    margin: 22px 0;
+}
