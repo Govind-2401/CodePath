@@ -113,6 +113,18 @@ function ProblemLearning() {
         }
     };
 
+    const notesByTopic = notes.reduce((groups, note) => {
+        const topicName = note.topicName || "General";
+
+        if (!groups[topicName]) {
+            groups[topicName] = [];
+        }
+
+        groups[topicName].push(note);
+
+        return groups;
+    }, {});
+
     if (loading) {
         return <div className="learning-loading">Loading Learning Page...</div>;
     }
@@ -170,15 +182,23 @@ function ProblemLearning() {
                 <h2><BookOpen size={21} /> Learning Notes</h2>
 
                 {notes.length > 0 ? (
-                    notes.map((note) => (
-                        <div className="learning-item" key={note.id}>
-                            <h3>{note.title}</h3>
+                    Object.entries(notesByTopic).map(([topicName, topicNotes]) => (
+                        <div className="notes-topic-group" key={topicName}>
+                            <h3 className="notes-topic-heading">
+                                {topicName}
+                            </h3>
 
-                            <div className="markdown-content">
-                                <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                                    {note.content}
-                                </ReactMarkdown>
-                            </div>
+                            {topicNotes.map((note) => (
+                                <div className="learning-item" key={note.id}>
+                                    <h3>{note.title}</h3>
+
+                                    <div className="markdown-content">
+                                        <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                                            {note.content}
+                                        </ReactMarkdown>
+                                    </div>
+                                </div>
+                            ))}
                         </div>
                     ))
                 ) : (
