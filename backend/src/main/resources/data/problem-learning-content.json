@@ -1,4 +1,4 @@
-﻿[
+[
     {
         "problemNumber":  1,
         "notes":  [
@@ -49,45 +49,45 @@
                       ]
     },
     {
-        "problemNumber":  121,
+        "problemNumber":  9,
         "notes":  [
                       {
-                          "topicName":  "Arrays",
-                          "title":  "Best Time to Buy and Sell Stock – Brute Force and Greedy Approach",
-                          "content":  "# Best Time to Buy and Sell Stock\n\n## 1. Introduction\n\nYou are given an array where `prices[i]` represents the stock price on the ith day. You need to choose one day to buy and a later day to sell the stock to achieve the maximum profit.\n\nIf no profit is possible, return 0.\n\nExample: `prices = [7, 1, 5, 3, 6, 4]`. The best choice is to buy at 1 and sell at 6. Maximum profit = 6 - 1 = 5.\n\n## 2. Simple Explanation\n\nThe buying day must come before the selling day. We need to find the largest positive difference between a later price and an earlier price.\n\nWe can solve this using two approaches: brute force and an optimized greedy approach.\n\n## 3. Real-Life Analogy\n\nImagine purchasing an item at a low price and selling it later at a higher price. Your profit is the selling price minus the buying price. You must purchase it before selling it.\n\n## 4. Brute Force Approach\n\nCheck every possible buying day with every later selling day and calculate the profit.\n\n`java\npublic int maxProfit(int[] prices) {\n    int maxProfit = 0;\n\n    for (int i = 0; i \u003c prices.length; i++) {\n        for (int j = i + 1; j \u003c prices.length; j++) {\n            int profit = prices[j] - prices[i];\n            maxProfit = Math.max(maxProfit, profit);\n        }\n    }\n\n    return maxProfit;\n}\n`\n\nTime Complexity: O(n²). Space Complexity: O(1).\n\n## 5. Optimized Greedy Approach\n\nWe do not need to check every pair. We can maintain two variables:\n\n- `minPrice`: The lowest price seen so far.\n- `maxProfit`: The maximum profit found so far.\n\nFor every current price:\n\n1. Calculate `currentPrice - minPrice`.\n2. Update `maxProfit` if this profit is greater.\n3. Update `minPrice` if the current price is lower.\n\nImportant: Calculate profit before updating the minimum price. This ensures that the buying day comes before the selling day.\n\n`java\npublic int maxProfit(int[] prices) {\n    int minPrice = prices[0];\n    int maxProfit = 0;\n\n    for (int i = 1; i \u003c prices.length; i++) {\n        int profit = prices[i] - minPrice;\n        maxProfit = Math.max(maxProfit, profit);\n        minPrice = Math.min(minPrice, prices[i]);\n    }\n\n    return maxProfit;\n}\n`\n\n## 6. Step-by-Step Dry Run\n\nInput: `prices = [7, 1, 5, 3, 6, 4]`\n\n| Day | Current Price | Minimum Price | Profit | Maximum Profit |\n|---|---:|---:|---:|---:|\n| 1 | 7 | 7 | - | 0 |\n| 2 | 1 | 1 | 0 | 0 |\n| 3 | 5 | 1 | 4 | 4 |\n| 4 | 3 | 1 | 2 | 4 |\n| 5 | 6 | 1 | 5 | 5 |\n| 6 | 4 | 1 | 3 | 5 |\n\nFinal answer: 5.\n\n## 7. Important Edge Cases\n\n- Decreasing prices `[7, 6, 4, 3, 1]`: Return 0 because no profitable transaction is possible.\n- Two prices `[2, 4]`: Return 2.\n- One price `[5]`: Return 0 because a transaction cannot be completed.\n\n## 8. Brute Force vs Greedy\n\n| Feature | Brute Force | Greedy |\n|---|---|---|\n| Approach | Check every pair | Track minimum price and maximum profit |\n| Time | O(n²) | O(n) |\n| Space | O(1) | O(1) |\n\n## 9. Key Takeaways\n\n- Buy before selling.\n- Keep track of the minimum price seen so far.\n- Calculate profit using the current price and minimum price.\n- Update maximum profit whenever a better profit is found.\n- If all prices decrease, the answer remains 0.\n\n## 10. Time and Space Complexity\n\n- Optimized Time Complexity: O(n), because the array is traversed once.\n- Optimized Space Complexity: O(1), because only two variables are maintained."
+                          "topicName":  "Math",
+                          "title":  "Palindrome Number - Reversing Digits",
+                          "content":  "# Palindrome Number\n\n## 1. Introduction\nA palindrome number is a number that remains the same when its digits are reversed. For example, 121 is a palindrome because reversing it gives 121. However, 123 is not a palindrome because its reverse is 321.\n\n## 2. Simple Explanation\nWe need to check whether a given integer reads the same from left to right and right to left. One simple approach is to reverse the number and compare it with the original number.\n\nNegative numbers are not palindromes because the minus sign does not appear at the end after reversing.\n\n## 3. Real-Life Analogy\nThink of a word such as MADAM. Reading it from either direction gives the same word. A palindrome number follows the same idea.\n\n## 4. Java Code Example\n```java\npublic boolean isPalindrome(int x) {\n    if (x \u003c 0) {\n        return false;\n    }\n\n    int original = x;\n    int reversed = 0;\n\n    while (x \u003e 0) {\n        int digit = x % 10;\n        reversed = reversed * 10 + digit;\n        x = x / 10;\n    }\n\n    return original == reversed;\n}\n```\n\n## 5. Step-by-Step Dry Run\nInput: x = 121\n\n| Step | x | Last Digit | Reversed Number |\n|---|---:|---:|---:|\n| 1 | 121 | 1 | 1 |\n| 2 | 12 | 2 | 12 |\n| 3 | 1 | 1 | 121 |\n\nOriginal number = 121\nReversed number = 121\n\nBoth are equal, so the answer is true.\n\n## 6. Key Takeaways\n- The modulo operator (%) extracts the last digit.\n- Integer division (/) removes the last digit.\n- Build the reversed number by multiplying the current result by 10 and adding the new digit.\n- Negative numbers are not palindromes.\n\n## 7. Time and Space Complexity\n- Time Complexity: O(log10(n)), because we process each digit once.\n- Space Complexity: O(1), because only a fixed number of variables are used."
                       }
                   ],
         "hints":  [
                       {
                           "hintOrder":  1,
-                          "content":  "Understand that you must choose a day to buy and a later day to sell. Calculate the profit as selling price minus buying price."
+                          "content":  "Think about what makes a number a palindrome. Compare the number with the number formed by reading its digits in reverse order."
                       },
                       {
                           "hintOrder":  2,
-                          "content":  "Instead of checking every pair, keep track of the minimum stock price seen so far. At each day, calculate the profit if you sell at the current price."
+                          "content":  "You can extract the last digit using the modulo operator (%) and remove it using integer division (/)."
                       },
                       {
                           "hintOrder":  3,
-                          "content":  "Initialize minPrice and maxProfit. Traverse the array once. First update maxProfit using currentPrice - minPrice, then update minPrice using the current price."
+                          "content":  "Build a reversed number using reversed = reversed * 10 + digit. Store the original number before modifying it, then compare both numbers."
                       }
                   ],
         "pseudocode":  {
-                           "content":  "Initialize minPrice = first element of prices\nInitialize maxProfit = 0\n\nFor each currentPrice in prices:\n    profit = currentPrice - minPrice\n    maxProfit = maximum of maxProfit and profit\n    minPrice = minimum of minPrice and currentPrice\n\nReturn maxProfit"
+                           "content":  "START\nIF number \u003c 0\n    RETURN false\nEND IF\n\noriginal = number\nreversed = 0\n\nWHILE number \u003e 0\n    digit = number % 10\n    reversed = reversed * 10 + digit\n    number = number / 10\nEND WHILE\n\nIF original == reversed\n    RETURN true\nELSE\n    RETURN false\nEND IF\nEND"
                        },
         "resources":  [
                           {
-                              "title":  "Best Time to Buy and Sell Stock - LeetCode Practice",
-                              "url":  "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+                              "title":  "Palindrome Number - LeetCode Practice",
+                              "url":  "https://leetcode.com/problems/palindrome-number/",
                               "resourceType":  "PRACTICE"
                           },
                           {
-                              "title":  "Oracle - Java Arrays Tutorial",
-                              "url":  "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html",
+                              "title":  "Java Integer Official Documentation",
+                              "url":  "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html",
                               "resourceType":  "DOCUMENTATION"
                           },
                           {
-                              "title":  "NeetCode - Best Time to Buy and Sell Stock Explanation",
-                              "url":  "https://neetcode.io/solutions/best-time-to-buy-and-sell-stock",
+                              "title":  "GeeksforGeeks - Palindrome Number",
+                              "url":  "https://www.geeksforgeeks.org/dsa/check-if-a-number-is-palindrome/",
                               "resourceType":  "ARTICLE"
                           }
                       ]
@@ -132,50 +132,6 @@
                           {
                               "title":  "NeetCode - Valid Parentheses Explanation",
                               "url":  "https://neetcode.io/solutions/valid-parentheses",
-                              "resourceType":  "ARTICLE"
-                          }
-                      ]
-    },
-    {
-        "problemNumber":  9,
-        "notes":  [
-                      {
-                          "topicName":  "Math",
-                          "title":  "Palindrome Number - Reversing Digits",
-                          "content":  "# Palindrome Number\n\n## 1. Introduction\nA palindrome number is a number that remains the same when its digits are reversed. For example, 121 is a palindrome because reversing it gives 121. However, 123 is not a palindrome because its reverse is 321.\n\n## 2. Simple Explanation\nWe need to check whether a given integer reads the same from left to right and right to left. One simple approach is to reverse the number and compare it with the original number.\n\nNegative numbers are not palindromes because the minus sign does not appear at the end after reversing.\n\n## 3. Real-Life Analogy\nThink of a word such as MADAM. Reading it from either direction gives the same word. A palindrome number follows the same idea.\n\n## 4. Java Code Example\n```java\npublic boolean isPalindrome(int x) {\n    if (x \u003c 0) {\n        return false;\n    }\n\n    int original = x;\n    int reversed = 0;\n\n    while (x \u003e 0) {\n        int digit = x % 10;\n        reversed = reversed * 10 + digit;\n        x = x / 10;\n    }\n\n    return original == reversed;\n}\n```\n\n## 5. Step-by-Step Dry Run\nInput: x = 121\n\n| Step | x | Last Digit | Reversed Number |\n|---|---:|---:|---:|\n| 1 | 121 | 1 | 1 |\n| 2 | 12 | 2 | 12 |\n| 3 | 1 | 1 | 121 |\n\nOriginal number = 121\nReversed number = 121\n\nBoth are equal, so the answer is true.\n\n## 6. Key Takeaways\n- The modulo operator (%) extracts the last digit.\n- Integer division (/) removes the last digit.\n- Build the reversed number by multiplying the current result by 10 and adding the new digit.\n- Negative numbers are not palindromes.\n\n## 7. Time and Space Complexity\n- Time Complexity: O(log10(n)), because we process each digit once.\n- Space Complexity: O(1), because only a fixed number of variables are used."
-                      }
-                  ],
-        "hints":  [
-                      {
-                          "hintOrder":  1,
-                          "content":  "Think about what makes a number a palindrome. Compare the number with the number formed by reading its digits in reverse order."
-                      },
-                      {
-                          "hintOrder":  2,
-                          "content":  "You can extract the last digit using the modulo operator (%) and remove it using integer division (/)."
-                      },
-                      {
-                          "hintOrder":  3,
-                          "content":  "Build a reversed number using reversed = reversed * 10 + digit. Store the original number before modifying it, then compare both numbers."
-                      }
-                  ],
-        "pseudocode":  {
-                           "content":  "START\nIF number \u003c 0\n    RETURN false\nEND IF\n\noriginal = number\nreversed = 0\n\nWHILE number \u003e 0\n    digit = number % 10\n    reversed = reversed * 10 + digit\n    number = number / 10\nEND WHILE\n\nIF original == reversed\n    RETURN true\nELSE\n    RETURN false\nEND IF\nEND"
-                       },
-        "resources":  [
-                          {
-                              "title":  "Palindrome Number - LeetCode Practice",
-                              "url":  "https://leetcode.com/problems/palindrome-number/",
-                              "resourceType":  "PRACTICE"
-                          },
-                          {
-                              "title":  "Java Integer Official Documentation",
-                              "url":  "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html",
-                              "resourceType":  "DOCUMENTATION"
-                          },
-                          {
-                              "title":  "GeeksforGeeks - Palindrome Number",
-                              "url":  "https://www.geeksforgeeks.org/dsa/check-if-a-number-is-palindrome/",
                               "resourceType":  "ARTICLE"
                           }
                       ]
@@ -257,10 +213,10 @@
                               "resourceType":  "PRACTICE"
                           },
                           {
-                              "title": "NeetCode - Remove Element",
-                              "url": "https://neetcode.io/solutions/remove-element",
-                              "resourceType": "ARTICLE",
-                              "description": "Understand the in-place Two Pointers approach with explanations and Java code."
+                              "title":  "NeetCode - Remove Element",
+                              "url":  "https://neetcode.io/solutions/remove-element",
+                              "resourceType":  "ARTICLE",
+                              "description":  "Understand the in-place Two Pointers approach with explanations and Java code."
                           },
                           {
                               "title":  "Java Arrays Official Documentation",
@@ -310,6 +266,226 @@
                               "title":  "NeetCode - Maximum Subarray Explanation",
                               "url":  "https://neetcode.io/solutions/maximum-subarray",
                               "resourceType":  "ARTICLE"
+                          }
+                      ]
+    },
+    {
+        "problemNumber":  121,
+        "notes":  [
+                      {
+                          "topicName":  "Arrays",
+                          "title":  "Best Time to Buy and Sell Stock – Brute Force and Greedy Approach",
+                          "content":  "# Best Time to Buy and Sell Stock\n\n## 1. Introduction\n\nYou are given an array where `prices[i]` represents the stock price on the ith day. You need to choose one day to buy and a later day to sell the stock to achieve the maximum profit.\n\nIf no profit is possible, return 0.\n\nExample: `prices = [7, 1, 5, 3, 6, 4]`. The best choice is to buy at 1 and sell at 6. Maximum profit = 6 - 1 = 5.\n\n## 2. Simple Explanation\n\nThe buying day must come before the selling day. We need to find the largest positive difference between a later price and an earlier price.\n\nWe can solve this using two approaches: brute force and an optimized greedy approach.\n\n## 3. Real-Life Analogy\n\nImagine purchasing an item at a low price and selling it later at a higher price. Your profit is the selling price minus the buying price. You must purchase it before selling it.\n\n## 4. Brute Force Approach\n\nCheck every possible buying day with every later selling day and calculate the profit.\n\n`java\npublic int maxProfit(int[] prices) {\n    int maxProfit = 0;\n\n    for (int i = 0; i \u003c prices.length; i++) {\n        for (int j = i + 1; j \u003c prices.length; j++) {\n            int profit = prices[j] - prices[i];\n            maxProfit = Math.max(maxProfit, profit);\n        }\n    }\n\n    return maxProfit;\n}\n`\n\nTime Complexity: O(n²). Space Complexity: O(1).\n\n## 5. Optimized Greedy Approach\n\nWe do not need to check every pair. We can maintain two variables:\n\n- `minPrice`: The lowest price seen so far.\n- `maxProfit`: The maximum profit found so far.\n\nFor every current price:\n\n1. Calculate `currentPrice - minPrice`.\n2. Update `maxProfit` if this profit is greater.\n3. Update `minPrice` if the current price is lower.\n\nImportant: Calculate profit before updating the minimum price. This ensures that the buying day comes before the selling day.\n\n`java\npublic int maxProfit(int[] prices) {\n    int minPrice = prices[0];\n    int maxProfit = 0;\n\n    for (int i = 1; i \u003c prices.length; i++) {\n        int profit = prices[i] - minPrice;\n        maxProfit = Math.max(maxProfit, profit);\n        minPrice = Math.min(minPrice, prices[i]);\n    }\n\n    return maxProfit;\n}\n`\n\n## 6. Step-by-Step Dry Run\n\nInput: `prices = [7, 1, 5, 3, 6, 4]`\n\n| Day | Current Price | Minimum Price | Profit | Maximum Profit |\n|---|---:|---:|---:|---:|\n| 1 | 7 | 7 | - | 0 |\n| 2 | 1 | 1 | 0 | 0 |\n| 3 | 5 | 1 | 4 | 4 |\n| 4 | 3 | 1 | 2 | 4 |\n| 5 | 6 | 1 | 5 | 5 |\n| 6 | 4 | 1 | 3 | 5 |\n\nFinal answer: 5.\n\n## 7. Important Edge Cases\n\n- Decreasing prices `[7, 6, 4, 3, 1]`: Return 0 because no profitable transaction is possible.\n- Two prices `[2, 4]`: Return 2.\n- One price `[5]`: Return 0 because a transaction cannot be completed.\n\n## 8. Brute Force vs Greedy\n\n| Feature | Brute Force | Greedy |\n|---|---|---|\n| Approach | Check every pair | Track minimum price and maximum profit |\n| Time | O(n²) | O(n) |\n| Space | O(1) | O(1) |\n\n## 9. Key Takeaways\n\n- Buy before selling.\n- Keep track of the minimum price seen so far.\n- Calculate profit using the current price and minimum price.\n- Update maximum profit whenever a better profit is found.\n- If all prices decrease, the answer remains 0.\n\n## 10. Time and Space Complexity\n\n- Optimized Time Complexity: O(n), because the array is traversed once.\n- Optimized Space Complexity: O(1), because only two variables are maintained."
+                      }
+                  ],
+        "hints":  [
+                      {
+                          "hintOrder":  1,
+                          "content":  "Understand that you must choose a day to buy and a later day to sell. Calculate the profit as selling price minus buying price."
+                      },
+                      {
+                          "hintOrder":  2,
+                          "content":  "Instead of checking every pair, keep track of the minimum stock price seen so far. At each day, calculate the profit if you sell at the current price."
+                      },
+                      {
+                          "hintOrder":  3,
+                          "content":  "Initialize minPrice and maxProfit. Traverse the array once. First update maxProfit using currentPrice - minPrice, then update minPrice using the current price."
+                      }
+                  ],
+        "pseudocode":  {
+                           "content":  "Initialize minPrice = first element of prices\nInitialize maxProfit = 0\n\nFor each currentPrice in prices:\n    profit = currentPrice - minPrice\n    maxProfit = maximum of maxProfit and profit\n    minPrice = minimum of minPrice and currentPrice\n\nReturn maxProfit"
+                       },
+        "resources":  [
+                          {
+                              "title":  "Best Time to Buy and Sell Stock - LeetCode Practice",
+                              "url":  "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+                              "resourceType":  "PRACTICE"
+                          },
+                          {
+                              "title":  "Oracle - Java Arrays Tutorial",
+                              "url":  "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html",
+                              "resourceType":  "DOCUMENTATION"
+                          },
+                          {
+                              "title":  "NeetCode - Best Time to Buy and Sell Stock Explanation",
+                              "url":  "https://neetcode.io/solutions/best-time-to-buy-and-sell-stock",
+                              "resourceType":  "ARTICLE"
+                          }
+                      ]
+    },
+    {
+        "problemNumber":  125,
+        "notes":  [
+                      {
+                          "topicName":  "Two Pointers",
+                          "title":  "Valid Palindrome - Two Pointers",
+                          "content":  "# Valid Palindrome\n\n## 1. Introduction\n\nA palindrome is a word, sentence, or sequence that reads the same forward and backward. In LeetCode #125, we must check a string while **ignoring spaces, punctuation, and other non-alphanumeric characters**, and treating uppercase and lowercase letters as equal.\n\nFor example, `A man, a plan, a canal: Panama` is a palindrome because the useful characters become `amanaplanacanalpanama`.\n\n## 2. Simple Explanation\n\nUse two pointers:\n\n- `left` starts at the first character.\n- `right` starts at the last character.\n- Skip characters that are not letters or digits.\n- Compare the two remaining characters without considering case.\n- If they differ, return `false`.\n- If they match, move both pointers towards the centre.\n\nIf the pointers meet or cross without finding a mismatch, the string is a palindrome.\n\n## 3. Real-Life Analogy\n\nImagine checking whether a word is the same when read from both ends. You compare the first and last useful letters, then the second and second-last useful letters, and continue towards the middle. You ignore spaces and punctuation because they do not take part in the comparison.\n\n## 4. Java Code Example\n\n```java\nclass Solution {\n    public boolean isPalindrome(String s) {\n        int left = 0;\n        int right = s.length() - 1;\n\n        while (left \u003c right) {\n            while (left \u003c right \u0026\u0026\n                   !Character.isLetterOrDigit(s.charAt(left))) {\n                left++;\n            }\n\n            while (left \u003c right \u0026\u0026\n                   !Character.isLetterOrDigit(s.charAt(right))) {\n                right--;\n            }\n\n            char leftChar = Character.toLowerCase(s.charAt(left));\n            char rightChar = Character.toLowerCase(s.charAt(right));\n\n            if (leftChar != rightChar) {\n                return false;\n            }\n\n            left++;\n            right--;\n        }\n\n        return true;\n    }\n}\n```\n\n## 5. Step-by-Step Dry Run\n\nInput: `s = \"A man, a plan, a canal: Panama\"`\n\nAfter ignoring punctuation and spaces and converting to lowercase:\n\n`amanaplanacanalpanama`\n\n| Comparison | Left character | Right character | Result |\n|---|---|---|---|\n| 1 | a | a | Match |\n| 2 | m | m | Match |\n| 3 | a | a | Match |\n| 4 | n | n | Match |\n| 5 | a | a | Match |\n| Continue | ... | ... | All useful pairs match |\n\nNo mismatch is found, so the method returns `true`.\n\n## 6. Key Takeaways\n\n- Two pointers can compare both ends of a string efficiently.\n- Skip spaces and punctuation using `Character.isLetterOrDigit()`.\n- Use `Character.toLowerCase()` for case-insensitive comparison.\n- Return `false` immediately when a pair does not match.\n- The input string is not modified.\n\n## 7. Time and Space Complexity\n\n- **Time Complexity: O(n)** â€” each pointer moves across the string at most once.\n- **Space Complexity: O(1)** â€” only a fixed number of variables are used."
+                      }
+                  ],
+        "hints":  [
+                      {
+                          "hintOrder":  1,
+                          "content":  "A palindrome reads the same from the beginning and the end. Which two positions should you compare first?"
+                      },
+                      {
+                          "hintOrder":  2,
+                          "content":  "Use one pointer at the start and another at the end. Remember that spaces and punctuation must be skipped, and letter case must be ignored."
+                      },
+                      {
+                          "hintOrder":  3,
+                          "content":  "Move the left pointer forward and the right pointer backward. Skip non-alphanumeric characters, compare the lowercase characters, and return false on the first mismatch."
+                      }
+                  ],
+        "pseudocode":  {
+                           "content":  "START\n    left = 0\n    right = length of string - 1\n\n    WHILE left \u003c right\n        WHILE left \u003c right AND string[left] is not a letter or digit\n            left = left + 1\n\n        WHILE left \u003c right AND string[right] is not a letter or digit\n            right = right - 1\n\n        IF lowercase(string[left]) != lowercase(string[right])\n            RETURN false\n\n        left = left + 1\n        right = right - 1\n\n    RETURN true\nEND"
+                       },
+        "resources":  [
+                          {
+                              "title":  "LeetCode - Valid Palindrome",
+                              "url":  "https://leetcode.com/problems/valid-palindrome/",
+                              "resourceType":  "PRACTICE"
+                          },
+                          {
+                              "title":  "NeetCode - Valid Palindrome",
+                              "url":  "https://neetcode.io/solutions/valid-palindrome",
+                              "resourceType":  "ARTICLE"
+                          },
+                          {
+                              "title":  "Oracle Java Character Documentation",
+                              "url":  "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Character.html",
+                              "resourceType":  "DOCUMENTATION"
+                          }
+                      ]
+    },
+    {
+        "problemNumber":  136,
+        "notes":  [
+                      {
+                          "topicName":  "Bit Manipulation",
+                          "title":  "Single Number - XOR Bit Manipulation",
+                          "content":  "# Single Number\n\n## 1. Introduction\n\nYou are given an integer array in which every number appears exactly twice, except for one number that appears only once. Your task is to find that single number.\n\nThe efficient solution uses the bitwise XOR operator (`^`).\n\n## 2. Simple Explanation\n\nXOR has two important properties:\n\n- `a ^ a = 0` â€” a number XORed with itself becomes zero.\n- `a ^ 0 = a` â€” XOR with zero keeps the number unchanged.\n\nXOR is also commutative and associative, so the order of operations does not matter.\n\nWhen we XOR every array element, each duplicated pair cancels out. The only number left is the one that appears once.\n\n## 3. Real-Life Analogy\n\nImagine every number has a matching partner. When two identical numbers meet, they cancel each other. All pairs disappear, and the number without a partner remains.\n\n## 4. Java Code Example\n\n```java\nclass Solution {\n    public int singleNumber(int[] nums) {\n        int result = 0;\n\n        for (int num : nums) {\n            result = result ^ num;\n        }\n\n        return result;\n    }\n}\n```\n\n## 5. Step-by-Step Dry Run\n\nInput: `nums = [4, 1, 2, 1, 2]`\n\n| Step | Current number | XOR operation | Result |\n|---|---:|---|---:|\n| Start | - | 0 | 0 |\n| 1 | 4 | 0 ^ 4 | 4 |\n| 2 | 1 | 4 ^ 1 | 5 |\n| 3 | 2 | 5 ^ 2 | 7 |\n| 4 | 1 | 7 ^ 1 | 6 |\n| 5 | 2 | 6 ^ 2 | 4 |\n\nThe two `1`s cancel each other, and the two `2`s cancel each other. The remaining result is `4`, so the method returns `4`.\n\n## 6. Key Takeaways\n\n- XOR is written as `^` in Java.\n- A number XORed with itself becomes zero.\n- XOR with zero leaves the number unchanged.\n- XOR every element once; duplicate pairs cancel automatically.\n- This solution uses constant extra space and does not need sorting or a HashMap.\n\n## 7. Time and Space Complexity\n\n- **Time Complexity: O(n)** â€” every array element is processed once.\n- **Space Complexity: O(1)** â€” only the `result` variable is used."
+                      }
+                  ],
+        "hints":  [
+                      {
+                          "hintOrder":  1,
+                          "content":  "Every value appears twice except one. Think about an operation that can make two identical values cancel each other."
+                      },
+                      {
+                          "hintOrder":  2,
+                          "content":  "The bitwise XOR operator has the property that a number XORed with itself becomes zero. What happens when you XOR a number with zero?"
+                      },
+                      {
+                          "hintOrder":  3,
+                          "content":  "Start with result = 0 and XOR every element into result. All duplicate pairs cancel, leaving the single number."
+                      }
+                  ],
+        "pseudocode":  {
+                           "content":  "START\n    result = 0\n\n    FOR each number in nums\n        result = result XOR number\n\n    RETURN result\nEND"
+                       },
+        "resources":  [
+                          {
+                              "title":  "LeetCode - Single Number",
+                              "url":  "https://leetcode.com/problems/single-number/",
+                              "resourceType":  "PRACTICE"
+                          },
+                          {
+                              "title":  "NeetCode - Single Number",
+                              "url":  "https://neetcode.io/solutions/single-number",
+                              "resourceType":  "ARTICLE"
+                          },
+                          {
+                              "title":  "Oracle Java Language Specification - Operators",
+                              "url":  "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html",
+                              "resourceType":  "DOCUMENTATION"
+                          }
+                      ]
+    },
+    {
+        "problemNumber":  141,
+        "notes":  [
+                      {
+                          "topicName":  "Linked List",
+                          "title":  "Linked List Cycle - Fast and Slow Pointers",
+                          "content":  "# Linked List Cycle\n\n## 1. Introduction\n\nA linked list contains nodes connected through `next` references. A cycle exists when following these references eventually brings us back to a node we have already visited.\n\nFor this problem, return `true` if the linked list contains a cycle; otherwise, return `false`.\n\n## 2. Simple Explanation\n\nUse two pointers, also known as Floyd\u0027s Cycle Detection Algorithm:\n\n- `slow` moves one node at a time.\n- `fast` moves two nodes at a time.\n\nIf there is no cycle, `fast` eventually reaches `null` and the loop stops.\n\nIf a cycle exists, both pointers move around the cycle. Since `fast` moves quicker, it eventually catches up with `slow`. When both references point to the same node, a cycle is found.\n\nImportant: compare node references (`slow == fast`), not node values. Two different nodes can contain the same value.\n\n## 3. Real-Life Analogy\n\nImagine two people walking around a circular track. One walks slowly and the other runs faster. If the track is circular, the faster person eventually catches up with the slower person. If the path ends instead of forming a circle, the faster person reaches the end.\n\n## 4. Java Code Example\n\n```java\n/**\n * Definition for singly-linked list.\n * public class ListNode {\n *     int val;\n *     ListNode next;\n *     ListNode() {}\n *     ListNode(int val) { this.val = val; }\n *     ListNode(int val, ListNode next) {\n *         this.val = val;\n *         this.next = next;\n *     }\n * }\n */\n\npublic class Solution {\n    public boolean hasCycle(ListNode head) {\n        ListNode slow = head;\n        ListNode fast = head;\n\n        while (fast != null \u0026\u0026 fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n\n            if (slow == fast) {\n                return true;\n            }\n        }\n\n        return false;\n    }\n}\n```\n\n## 5. Step-by-Step Dry Run\n\nConsider a list where the last node points back to the node with value `2`:\n\n`3 -\u003e 2 -\u003e 0 -\u003e -4` and `-4.next` points back to `2`.\n\n| Iteration | Slow pointer | Fast pointer | Result |\n|---|---|---|---|\n| Start | 3 | 3 | Not compared yet |\n| 1 | 2 | 0 | Different nodes |\n| 2 | 0 | 2 | Different nodes |\n| 3 | -4 | -4 | Same node; cycle found |\n\nThe pointers meet at the node with value `-4`, so the method returns `true`.\n\nIf there is no cycle, `fast` or `fast.next` eventually becomes `null`, and the method returns `false`.\n\n## 6. Key Takeaways\n\n- A cycle means a `next` reference leads back to an already visited node.\n- `slow` moves one step; `fast` moves two steps.\n- Check `fast != null \u0026\u0026 fast.next != null` before moving the fast pointer.\n- Compare node references, not node values.\n- This approach detects a cycle without storing visited nodes.\n\n## 7. Time and Space Complexity\n\n- **Time Complexity: O(n)** â€” the pointers traverse the list in linear time.\n- **Space Complexity: O(1)** â€” only two pointer references are used."
+                      }
+                  ],
+        "hints":  [
+                      {
+                          "hintOrder":  1,
+                          "content":  "A cycle means that following next references never reaches null. How could you detect that without storing every visited node?"
+                      },
+                      {
+                          "hintOrder":  2,
+                          "content":  "Try two pointers that move at different speeds: one moves one node at a time, and the other moves two nodes at a time."
+                      },
+                      {
+                          "hintOrder":  3,
+                          "content":  "While fast and fast.next are not null, move slow by one and fast by two. If slow == fast, return true. If fast reaches the end, return false."
+                      }
+                  ],
+        "pseudocode":  {
+                           "content":  "START\n    slow = head\n    fast = head\n\n    WHILE fast is not null AND fast.next is not null\n        slow = slow.next\n        fast = fast.next.next\n\n        IF slow is the same node as fast\n            RETURN true\n\n    RETURN false\nEND"
+                       },
+        "resources":  [
+                          {
+                              "title":  "LeetCode - Linked List Cycle",
+                              "url":  "https://leetcode.com/problems/linked-list-cycle/",
+                              "resourceType":  "PRACTICE"
+                          },
+                          {
+                              "title":  "NeetCode - Linked List Cycle",
+                              "url":  "https://neetcode.io/solutions/linked-list-cycle",
+                              "resourceType":  "ARTICLE"
+                          },
+                          {
+                              "title":  "Oracle Java LinkedList Documentation",
+                              "url":  "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedList.html",
+                              "resourceType":  "DOCUMENTATION"
+                          }
+                      ]
+    },
+    {
+        "problemNumber":  169,
+        "notes":  [
+                      {
+                          "topicName":  "Arrays",
+                          "title":  "Majority Element - Boyer-Moore Voting Algorithm",
+                          "content":  "# Majority Element\n\n## 1. Introduction\n\nA majority element is a value that appears **more than n / 2 times** in an array of length `n`.\n\nThe problem guarantees that a majority element always exists. We can find it efficiently using the Boyer-Moore Voting Algorithm.\n\n## 2. Simple Explanation\n\nMaintain two variables:\n\n- `candidate` stores the current possible majority element.\n- `count` stores its current vote balance.\n\nFor every number:\n\n1. If `count` is zero, choose the current number as the new candidate.\n2. If the current number equals the candidate, increase `count`.\n3. Otherwise, decrease `count`.\n\nThink of different numbers cancelling one another. Since the true majority appears more than all other values combined, it cannot be completely cancelled. The remaining candidate must be the majority element.\n\n## 3. Real-Life Analogy\n\nImagine people supporting different candidates in a vote. Whenever one supporter of the current candidate meets a supporter of a different candidate, their votes cancel as a pair. Because the majority candidate has more supporters than all other candidates combined, that candidate still has supporters left after all possible cancellations.\n\n## 4. Java Code Example\n\n```java\nclass Solution {\n    public int majorityElement(int[] nums) {\n        int candidate = 0;\n        int count = 0;\n\n        for (int num : nums) {\n            if (count == 0) {\n                candidate = num;\n            }\n\n            if (num == candidate) {\n                count++;\n            } else {\n                count--;\n            }\n        }\n\n        return candidate;\n    }\n}\n```\n\n## 5. Step-by-Step Dry Run\n\nInput: `nums = [2, 2, 1, 1, 1, 2, 2]`\n\nThe number `2` appears 4 times out of 7, which is more than `7 / 2`.\n\n| Current number | Candidate after processing | Count |\n|---:|---:|---:|\n| 2 | 2 | 1 |\n| 2 | 2 | 2 |\n| 1 | 2 | 1 |\n| 1 | 2 | 0 |\n| 1 | 1 | 1 |\n| 2 | 1 | 0 |\n| 2 | 2 | 1 |\n\nThe final candidate is `2`, so the method returns `2`.\n\n## 6. Key Takeaways\n\n- A majority element appears more than half the time.\n- The problem guarantees that a majority element exists.\n- Boyer-Moore uses a candidate and a vote counter.\n- Equal values increase the count; different values decrease it.\n- When the count becomes zero, select a new candidate.\n- The guarantee that a majority exists is important; without it, a second counting pass would be needed to verify the candidate.\n\n## 7. Time and Space Complexity\n\n- **Time Complexity: O(n)** â€” the array is traversed once.\n- **Space Complexity: O(1)** â€” only the candidate and count variables are used."
+                      }
+                  ],
+        "hints":  [
+                      {
+                          "hintOrder":  1,
+                          "content":  "The majority element appears more than half the time. Could you track one possible candidate instead of storing the frequency of every number?"
+                      },
+                      {
+                          "hintOrder":  2,
+                          "content":  "Imagine that two different values cancel each other out. A true majority element cannot be fully cancelled because it appears more often than all other values combined."
+                      },
+                      {
+                          "hintOrder":  3,
+                          "content":  "Use Boyer-Moore: keep candidate and count. When count is zero, choose the current number; increase count for a match and decrease it for a different number."
+                      }
+                  ],
+        "pseudocode":  {
+                           "content":  "START\n    candidate = 0\n    count = 0\n\n    FOR each number in nums\n        IF count == 0\n            candidate = number\n\n        IF number == candidate\n            count = count + 1\n        ELSE\n            count = count - 1\n\n    RETURN candidate\nEND"
+                       },
+        "resources":  [
+                          {
+                              "title":  "LeetCode - Majority Element",
+                              "url":  "https://leetcode.com/problems/majority-element/",
+                              "resourceType":  "PRACTICE"
+                          },
+                          {
+                              "title":  "NeetCode - Majority Element",
+                              "url":  "https://neetcode.io/solutions/majority-element",
+                              "resourceType":  "ARTICLE"
+                          },
+                          {
+                              "title":  "Oracle Java Arrays Documentation",
+                              "url":  "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html",
+                              "resourceType":  "DOCUMENTATION"
                           }
                       ]
     }
