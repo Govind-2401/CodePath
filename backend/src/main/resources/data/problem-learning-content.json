@@ -1,0 +1,139 @@
+[
+{
+"problemNumber": 1,
+"notes": [
+{
+"topicName": "Arrays",
+"title": "Arrays and Traversal – Understanding Two Sum",
+"content": "# Arrays and Traversal – Two Sum\n\n## 1. Introduction\n\nAn array is a data structure that stores multiple elements of the same type in a continuous indexed sequence. In the Two Sum problem, we are given an integer array and a target value. We need to find two different elements whose sum equals the target.\n\n## 2. Simple Explanation\n\nConsider `nums = [2, 7, 11, 15]` and `target = 9`.\n\nThe elements 2 and 7 add up to 9. Their indexes are 0 and 1, so the answer is `[0, 1]`.\n\nThe important point is that we return indexes, not the actual values.\n\n## 3. Real-Life Analogy\n\nImagine selecting two items from a shopping list whose prices add up to a fixed budget. You check pairs of items until you find the required total.\n\n## 4. Brute Force Approach\n\nWe can use two nested loops to check every possible pair. The inner loop starts from `j = i + 1` so that we do not use the same element twice or check the same pair again.\n\n`java\npublic int[] twoSum(int[] nums, int target) {\n    for (int i = 0; i < nums.length; i++) {\n        for (int j = i + 1; j < nums.length; j++) {\n            if (nums[i] + nums[j] == target) {\n                return new int[]{i, j};\n            }\n        }\n    }\n    return new int[]{};\n}\n`\n\n## 5. Step-by-Step Dry Run\n\nInput: `nums = [2, 7, 11, 15]`, `target = 9`\n\n| i | j | nums[i] | nums[j] | Sum | Result |\n|---|---|---:|---:|---:|---|\n| 0 | 1 | 2 | 7 | 9 | Match found |\n\nThe method returns `[0, 1]`.\n\n## 6. Key Takeaways\n\n- Arrays store elements using indexes.\n- Array indexing starts from zero.\n- Use two loops to check every possible pair.\n- Start the inner loop from `i + 1` to avoid reusing an element.\n- Return the indexes of the matching elements.\n\n## 7. Time and Space Complexity\n\n- Time Complexity: O(n²), because two nested loops may examine every pair.\n- Space Complexity: O(1), because no additional data structure is used."
+},
+{
+"topicName": "Hashing",
+"title": "Understanding Hashing and HashMap – Two Sum",
+"content": "# Hashing and HashMap – Two Sum\n\n## 1. Introduction\n\nHashing is a technique used to store and find data efficiently. Java provides the `HashMap` class, which stores data in key-value pairs.\n\nIn Two Sum, we can use a HashMap to remember numbers we have already visited and their indexes.\n\n## 2. Simple Explanation\n\nFor every current number, calculate the value needed to reach the target:\n\n`complement = target - currentNumber`\n\nCheck whether this complement already exists in the HashMap. If it exists, we have found the answer. Otherwise, store the current number and its index.\n\n## 3. Real-Life Analogy\n\nImagine keeping a record of previously seen prices in a notebook. When you see a new price, you quickly check whether the required remaining amount is already recorded.\n\n## 4. Java Code Example\n\n`java\nimport java.util.HashMap;\nimport java.util.Map;\n\npublic int[] twoSum(int[] nums, int target) {\n    Map<Integer, Integer> map = new HashMap<>();\n\n    for (int i = 0; i < nums.length; i++) {\n        int complement = target - nums[i];\n\n        if (map.containsKey(complement)) {\n            return new int[]{map.get(complement), i};\n        }\n\n        map.put(nums[i], i);\n    }\n\n    return new int[]{};\n}\n`\n\n## 5. Step-by-Step Dry Run\n\nInput: `nums = [2, 7, 11, 15]`, `target = 9`\n\n| Step | Current Number | Complement | HashMap Before | Action |\n|---|---:|---:|---|---|\n| 1 | 2 | 7 | {} | Store 2 → 0 |\n| 2 | 7 | 2 | {2=0} | 2 exists; return [0, 1] |\n\nThe answer is `[0, 1]`.\n\n## 6. Why Check Before Inserting?\n\nWe check whether the complement exists before inserting the current number. This ensures that we use two different array elements and do not use the same element twice.\n\n## 7. Key Takeaways\n\n- HashMap stores key-value pairs.\n- `containsKey()` checks whether a key exists.\n- `get()` retrieves the value associated with a key.\n- `put()` stores a new key-value pair.\n- Store each number with its index.\n- Check the complement before inserting the current number.\n\n## 8. Time and Space Complexity\n\n- Average Time Complexity: O(n), because HashMap lookup and insertion take O(1) average time.\n- Space Complexity: O(n), because the HashMap may store up to n elements."
+}
+],
+"hints": [
+{
+"hintOrder": 1,
+"content": "Understand the relationship between the array elements and the target. You need to find two different elements whose sum equals the target."
+},
+{
+"hintOrder": 2,
+"content": "Instead of checking every possible pair, think about using a HashMap. For each number, calculate the value needed to reach the target and check whether that value has already been visited."
+},
+{
+"hintOrder": 3,
+"content": "Store each previously visited number with its index. Calculate complement = target - currentNumber. If the complement exists, return its stored index and the current index. Otherwise, insert the current number and its index."
+}
+],
+"pseudocode": {
+"content": "START\nCreate an empty HashMap\nFOR i = 0 to array.length - 1\n    complement = target - array[i]\n    IF HashMap contains complement\n        RETURN [HashMap[complement], i]\n    END IF\n    Store array[i] with index i in HashMap\nEND FOR\nEND"
+},
+"resources": [
+{
+"title": "Two Sum - LeetCode Practice",
+"url": "https://leetcode.com/problems/two-sum/",
+"resourceType": "PRACTICE"
+},
+{
+"title": "Java HashMap Official Documentation",
+"url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html",
+"resourceType": "DOCUMENTATION"
+},
+{
+"title": "NeetCode - Two Sum Explanation",
+"url": "https://neetcode.io/solutions/two-sum",
+"resourceType": "ARTICLE"
+}
+]
+},
+{
+"problemNumber": 121,
+"notes": [
+{
+"topicName": "Arrays",
+"title": "Best Time to Buy and Sell Stock – Brute Force and Greedy Approach",
+"content": "# Best Time to Buy and Sell Stock\n\n## 1. Introduction\n\nYou are given an array where `prices[i]` represents the stock price on the ith day. You need to choose one day to buy and a later day to sell the stock to achieve the maximum profit.\n\nIf no profit is possible, return 0.\n\nExample: `prices = [7, 1, 5, 3, 6, 4]`. The best choice is to buy at 1 and sell at 6. Maximum profit = 6 - 1 = 5.\n\n## 2. Simple Explanation\n\nThe buying day must come before the selling day. We need to find the largest positive difference between a later price and an earlier price.\n\nWe can solve this using two approaches: brute force and an optimized greedy approach.\n\n## 3. Real-Life Analogy\n\nImagine purchasing an item at a low price and selling it later at a higher price. Your profit is the selling price minus the buying price. You must purchase it before selling it.\n\n## 4. Brute Force Approach\n\nCheck every possible buying day with every later selling day and calculate the profit.\n\n`java\npublic int maxProfit(int[] prices) {\n    int maxProfit = 0;\n\n    for (int i = 0; i < prices.length; i++) {\n        for (int j = i + 1; j < prices.length; j++) {\n            int profit = prices[j] - prices[i];\n            maxProfit = Math.max(maxProfit, profit);\n        }\n    }\n\n    return maxProfit;\n}\n`\n\nTime Complexity: O(n²). Space Complexity: O(1).\n\n## 5. Optimized Greedy Approach\n\nWe do not need to check every pair. We can maintain two variables:\n\n- `minPrice`: The lowest price seen so far.\n- `maxProfit`: The maximum profit found so far.\n\nFor every current price:\n\n1. Calculate `currentPrice - minPrice`.\n2. Update `maxProfit` if this profit is greater.\n3. Update `minPrice` if the current price is lower.\n\nImportant: Calculate profit before updating the minimum price. This ensures that the buying day comes before the selling day.\n\n`java\npublic int maxProfit(int[] prices) {\n    int minPrice = prices[0];\n    int maxProfit = 0;\n\n    for (int i = 1; i < prices.length; i++) {\n        int profit = prices[i] - minPrice;\n        maxProfit = Math.max(maxProfit, profit);\n        minPrice = Math.min(minPrice, prices[i]);\n    }\n\n    return maxProfit;\n}\n`\n\n## 6. Step-by-Step Dry Run\n\nInput: `prices = [7, 1, 5, 3, 6, 4]`\n\n| Day | Current Price | Minimum Price | Profit | Maximum Profit |\n|---|---:|---:|---:|---:|\n| 1 | 7 | 7 | - | 0 |\n| 2 | 1 | 1 | 0 | 0 |\n| 3 | 5 | 1 | 4 | 4 |\n| 4 | 3 | 1 | 2 | 4 |\n| 5 | 6 | 1 | 5 | 5 |\n| 6 | 4 | 1 | 3 | 5 |\n\nFinal answer: 5.\n\n## 7. Important Edge Cases\n\n- Decreasing prices `[7, 6, 4, 3, 1]`: Return 0 because no profitable transaction is possible.\n- Two prices `[2, 4]`: Return 2.\n- One price `[5]`: Return 0 because a transaction cannot be completed.\n\n## 8. Brute Force vs Greedy\n\n| Feature | Brute Force | Greedy |\n|---|---|---|\n| Approach | Check every pair | Track minimum price and maximum profit |\n| Time | O(n²) | O(n) |\n| Space | O(1) | O(1) |\n\n## 9. Key Takeaways\n\n- Buy before selling.\n- Keep track of the minimum price seen so far.\n- Calculate profit using the current price and minimum price.\n- Update maximum profit whenever a better profit is found.\n- If all prices decrease, the answer remains 0.\n\n## 10. Time and Space Complexity\n\n- Optimized Time Complexity: O(n), because the array is traversed once.\n- Optimized Space Complexity: O(1), because only two variables are maintained."
+}
+],
+"hints": [
+{
+"hintOrder": 1,
+"content": "Understand that you must choose a day to buy and a later day to sell. Calculate the profit as selling price minus buying price."
+},
+{
+"hintOrder": 2,
+"content": "Instead of checking every pair, keep track of the minimum stock price seen so far. At each day, calculate the profit if you sell at the current price."
+},
+{
+"hintOrder": 3,
+"content": "Initialize minPrice and maxProfit. Traverse the array once. First update maxProfit using currentPrice - minPrice, then update minPrice using the current price."
+}
+],
+"pseudocode": {
+"content": "Initialize minPrice = first element of prices\nInitialize maxProfit = 0\n\nFor each currentPrice in prices:\n    profit = currentPrice - minPrice\n    maxProfit = maximum of maxProfit and profit\n    minPrice = minimum of minPrice and currentPrice\n\nReturn maxProfit"
+},
+"resources": [
+{
+"title": "Best Time to Buy and Sell Stock - LeetCode Practice",
+"url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+"resourceType": "PRACTICE"
+},
+{
+"title": "Oracle - Java Arrays Tutorial",
+"url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html",
+"resourceType": "DOCUMENTATION"
+},
+{
+"title": "NeetCode - Best Time to Buy and Sell Stock Explanation",
+"url": "https://neetcode.io/solutions/best-time-to-buy-and-sell-stock",
+"resourceType": "ARTICLE"
+}
+]
+},
+{
+"problemNumber": 20,
+"notes": [
+{
+"topicName": "Stack",
+"title": "Valid Parentheses – Stack-Based Bracket Matching",
+"content": "## 1. Introduction\n\nIn this problem, you are given a string containing three types of brackets: parentheses `()`, curly brackets `{}`, and square brackets `[]`.\n\nYour task is to check whether the brackets are valid.\n\nA string is valid when:\n- Every opening bracket has the correct matching closing bracket.\n- Brackets close in the correct order.\n- No extra opening or closing bracket remains.\n\n**Examples:**\n\n| Input | Output | Reason |\n|---|---|---|\n| `()` | true | Correct matching pair |\n| `()[]{}` | true | All pairs match |\n| `(]` | false | Wrong bracket type |\n| `([)]` | false | Incorrect order |\n| `(((` | false | Opening brackets remain |\n| `]` | false | No opening bracket exists |\n\n## 2. Understand the Main Idea\n\nThe most recently opened bracket must be closed first. This is exactly the LIFO (Last In, First Out) behaviour of a Stack.\n\nFor example, in `([ ])`, the square bracket opens after the round bracket, so it must close first.\n\nA stack helps us remember the opening brackets in the correct order.\n\n## 3. Real-Life Analogy\n\nImagine placing plates one above another. You place the first plate, then another plate on top. When removing them, you must remove the top plate first.\n\nSimilarly, when brackets are opened, the most recently opened bracket must be closed first.\n\n## 4. Approach: Stack\n\nWe use a stack to store opening brackets.\n\nFollow these steps:\n\n1. Create an empty stack.\n2. Traverse the string character by character.\n3. If the current character is an opening bracket `(`, `{`, or `[`, push it onto the stack.\n4. If it is a closing bracket, first check whether the stack is empty. If empty, return `false`.\n5. Otherwise, pop the top opening bracket.\n6. Check whether the popped bracket matches the current closing bracket.\n7. If they do not match, return `false`.\n8. After processing the entire string, return `true` only if the stack is empty.\n\n## 5. Java Code Example\n\nWe use Java's `ArrayDeque` with the `Deque` interface as a stack implementation.\n\n`java\nimport java.util.ArrayDeque;\nimport java.util.Deque;\n\npublic class ValidParentheses {\n    public static boolean isValid(String s) {\n        Deque<Character> stack = new ArrayDeque<>();\n\n        for (char ch : s.toCharArray()) {\n            if (ch == '(' || ch == '{' || ch == '[') {\n                stack.push(ch);\n            } else {\n                if (stack.isEmpty()) {\n                    return false;\n                }\n\n                char top = stack.pop();\n\n                if (ch == ')' && top != '(') {\n                    return false;\n                }\n                if (ch == '}' && top != '{') {\n                    return false;\n                }\n                if (ch == ']' && top != '[') {\n                    return false;\n                }\n            }\n        }\n\n        return stack.isEmpty();\n    }\n\n    public static void main(String[] args) {\n        System.out.println(isValid(\"()[]{}\")); // true\n        System.out.println(isValid(\"([)]\"));   // false\n    }\n}\n`\n\n## 6. Step-by-Step Dry Run\n\nInput: `s = \"{[()]}\"`\n\n| Step | Character | Operation | Stack (bottom to top) |\n|---|---|---|---|\n| 1 | `{` | Push `{` | `{` |\n| 2 | `[` | Push `[` | `{ [` |\n| 3 | `(` | Push `(` | `{ [ (` |\n| 4 | `)` | Pop `(`, match | `{ [` |\n| 5 | `]` | Pop `[`, match | `{` |\n| 6 | `}` | Pop `{`, match | Empty |\n\nAt the end, the stack is empty.\n\n**Output: `true`**\n\n## 7. Important Invalid Cases\n\n### Case 1: Wrong bracket type\n\nInput: `([)]`\n\nThe stack expects `]` to close `[`, but encounters `)` first. Return `false`.\n\n### Case 2: Closing bracket without an opening bracket\n\nInput: `]`\n\nThe stack is empty when a closing bracket appears. Return `false`.\n\n### Case 3: Unclosed opening bracket\n\nInput: `(((`\n\nAll characters are pushed, but the stack is not empty at the end. Return `false`.\n\n### Case 4: Empty string\n\nInput: `\"\"`\n\nNo brackets are present, and the stack is empty. Return `true`.\n\n## 8. Why Do We Need a Stack?\n\nA simple counter is not sufficient because it cannot track different bracket types or their order.\n\nFor example, `([)]` has the same number of opening and closing brackets, but the order is incorrect. A stack detects this because it checks the most recently opened bracket first.\n\n## 9. Key Takeaways\n\n- Stack follows LIFO: Last In, First Out.\n- Push opening brackets onto the stack.\n- A closing bracket must match the top element.\n- Always check whether the stack is empty before popping.\n- The stack must be empty after processing the complete string.\n- Matching bracket counts alone are not enough; order and type matter.\n\n## 10. Time and Space Complexity\n\nLet `n` be the length of the input string.\n\n- **Time Complexity: O(n)** — each character is processed once, and each stack operation takes O(1) time.\n- **Space Complexity: O(n)** — in the worst case, all characters are opening brackets and are stored in the stack."
+}
+],
+"hints": [
+{
+"hintOrder": 1,
+"content": "Check whether every opening bracket has a matching closing bracket. Also remember that the order of brackets matters, not just the number of opening and closing brackets."
+},
+{
+"hintOrder": 2,
+"content": "Think about using a Stack. Push every opening bracket onto it. When you encounter a closing bracket, compare it with the most recently inserted opening bracket."
+},
+{
+"hintOrder": 3,
+"content": "Before popping from the stack, check whether it is empty. If it is empty or the top bracket does not match the current closing bracket, the string is invalid. After processing all characters, the stack must be empty."
+}
+],
+"pseudocode": {
+"content": "Create an empty Stack\n\nFor each character in the string:\n    If character is an opening bracket:\n        Push it onto the stack\n    Else:\n        If stack is empty:\n            Return false\n        Pop the top element\n        If it does not match the current closing bracket:\n            Return false\n\nIf stack is empty:\n    Return true\nElse:\n    Return false"
+},
+"resources": [
+{
+"title": "Valid Parentheses - LeetCode Practice",
+"url": "https://leetcode.com/problems/valid-parentheses/",
+"resourceType": "PRACTICE"
+},
+{
+"title": "Oracle - Java ArrayDeque Documentation",
+"url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html",
+"resourceType": "DOCUMENTATION"
+},
+{
+"title": "NeetCode - Valid Parentheses Explanation",
+"url": "https://neetcode.io/solutions/valid-parentheses",
+"resourceType": "ARTICLE"
+}
+]
+}
+]

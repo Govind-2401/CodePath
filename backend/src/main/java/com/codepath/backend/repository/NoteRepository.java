@@ -27,4 +27,10 @@ public interface NoteRepository extends JpaRepository<Note, Long> {
             Long topicId,
             String title
     );
+
+    Optional<Note> findByProblemIdAndTopicIdAndTitleIgnoreCase(
+            Long problemId,
+            Long topicId,
+            String title
+    );
 }
