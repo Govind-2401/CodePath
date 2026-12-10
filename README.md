@@ -1,4 +1,8 @@
-::: {align="center"}
+<div align="center">
+
+# 🔗 CodePath
+
+</div>
 # 🧭 CodePath -- A Learning Companion for Data Structures and Algorithms
 
 A beginner-friendly DSA learning platform that guides learners from
@@ -390,6 +394,7 @@ learning content, progress tracking, and dashboard statistics.
 
   Dashboard               `/api/dashboard/stats`                   Retrieve dashboard
                                                                    statistics
+
   ----------------------------------------------------------------------------------------
 
 ### JWT Authorization
@@ -519,10 +524,12 @@ This project is intended for learning, academic demonstration, and educational p
 
 ------------------------------------------------------------------------
 
-::: {align="center"}
+<div align="center">
+
 **Made with ❤️ by [Govind Kumar](https://github.com/Govind-2401)**
+
+</div>
 
 [GitHub Repository](https://github.com/Govind-2401/CodePath)
 
 *Learn the concept. Understand the approach. Solve with confidence.*
-:::
